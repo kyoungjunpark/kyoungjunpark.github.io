@@ -1,14 +1,35 @@
-/* styles.css ships `a { color: blue }` with a `#e6b301` hover (~1.9:1 on white,
-   far below WCAG AA). One accent colour for every link instead. #b64b00 is 5.3:1
-   on white; #bf5700 (official UT burnt orange) stays for non-link brand accents. */
+/* Accent: Meta blue #0064e0 (5.4:1 on white), used for small accents only (name
+   initials, bullets, course codes, badges, profile icons, favicon). styles.css ships
+   `a { color: blue }` with a `#e6b301` hover (~1.9:1 on white); here body links stay
+   near-black with a blue-tinted hairline underline and turn blue on hover/focus. */
 a,
 a:link {
-  color: #b64b00;
+  color: #111827;
+}
+.name-accent {
+  color: #0064e0;
 }
 a:hover,
 a:focus {
-  color: #8a3900;
+  color: #0064e0;
   text-decoration: underline;
+}
+/* Inline links in text: hairline underline tinted with the accent */
+.masthead-bio a,
+.masthead-subheading a,
+.page-section a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(0, 100, 224, 0.4);
+  text-underline-offset: 3px;
+}
+.masthead-bio a:hover,
+.masthead-bio a:focus,
+.masthead-subheading a:hover,
+.masthead-subheading a:focus,
+.page-section a:hover,
+.page-section a:focus {
+  text-decoration-color: currentColor;
 }
 
 /* Custom bullets for research lists */
@@ -22,7 +43,7 @@ a:focus {
 }
 .research-list li::before {
   content: "\2022";
-  color: #b64b00;
+  color: #0064e0;
   font-weight: 700;
   display: inline-block;
   width: 1em;
@@ -90,18 +111,6 @@ ul.pub-list > li:first-child .cv-group-label {
   font-size: 0.85em;
 }
 
-/* Availability banner in the masthead */
-.availability-note {
-  margin-top: 10px;
-  color: #5c2a00;
-  background-color: #fff1df;
-  border: 1px solid #ffd9b3;
-  border-radius: 8px;
-  padding: 10px 12px;
-  display: inline-block;
-  text-align: left;
-}
-
 /* Short bio under the masthead heading */
 .masthead-bio {
   max-width: 44rem;
@@ -124,6 +133,7 @@ ul.pub-list > li:first-child .cv-group-label {
 }
 .profile-link i {
   margin-right: 6px;
+  color: #0064e0;
 }
 .profile-link:hover {
   text-decoration: underline;
@@ -182,7 +192,7 @@ ul.pub-list > li:first-child .cv-group-label {
   display: inline-block;
   margin-top: 4px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: #f3f4f6;
   color: #374151;
   font-size: 0.82em;
@@ -248,7 +258,7 @@ ul.cv-list > li:first-child .cv-group-label {
   display: inline-block;
   min-width: 5.2em;
   margin-right: 0.5em;
-  color: #b64b00;
+  color: #0064e0;
   font-weight: 700;
 }
 
@@ -275,12 +285,55 @@ ul.cv-list > li:first-child .cv-group-label {
 .pub-status,
 .honor-tag {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #fff1df;
-  color: #b64b00;
-  border: 1px solid #ffd9b3;
-  font-size: 0.82em;
-  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 2px;
+  background: transparent;
+  color: #0064e0;
+  border: 1px solid #0064e0;
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
+}
+
+/* Company logos in the Experience list: a fixed column so the text stays aligned */
+.cv-entry.with-logo {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+.cv-entry.with-logo .cv-body {
+  flex: 1;
+  min-width: 0;
+}
+.cv-logo {
+  flex: 0 0 104px;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+.cv-logo img {
+  max-width: 104px;
+  max-height: 20px;
+  width: auto;
+  height: auto;
+}
+/* Amazon's smile sits under the wordmark: a bit taller and lower so the words line up */
+.cv-logo img.logo-amazon {
+  max-height: 24px;
+  position: relative;
+  top: 3px;
+}
+@media (max-width: 575.98px) {
+  .cv-entry.with-logo {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .cv-logo {
+    flex-basis: auto;
+  }
+  .cv-logo:empty {
+    display: none;
+  }
 }
